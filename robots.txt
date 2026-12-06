@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# After publishing, replace the URL below with your exact GitHub Pages URL.
+Sitemap: https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY/sitemap.xml

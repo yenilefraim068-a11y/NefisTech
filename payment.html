@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1224"><title>Güvenli Ödeme | NefisTech</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>Nefis<span>Tech</span></span></a><button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="nav"><a href="index.html#services">Hizmetler</a><a href="index.html#contact">İletişim</a></nav></header>
+<main class="section"><p class="eyebrow">NEFISTECH · ÖDEME</p><h1 style="font:800 clamp(36px,5vw,56px) Manrope">Güvenli ödeme</h1><p class="lead">Ödeme bağlantıları, işletme ve ödeme kuruluşu hesabı doğrulandıktan sonra burada aktif edilecektir.</p>
+<div class="pricing-grid" style="margin-top:40px">
+<article class="price-card"><p class="eyebrow">PROJE ÖDEMESİ</p><h3>Web / Yazılım Projesi</h3><p>Onaylanmış teklif veya sözleşme kapsamında ödeme.</p><button class="button primary full" data-payment="webProject">Ödeme bağlantısını aç</button></article>
+<article class="price-card"><p class="eyebrow">ABONELİK</p><h3>SaaS Aboneliği</h3><p>Yayına alınmış SaaS ürünleri için abonelik ödemesi.</p><button class="button secondary full" data-payment="subscription">Abonelik bağlantısını aç</button></article>
+</div>
+<div class="service-card" style="margin-top:22px"><h3>Kart bilgilerinizin güvenliği</h3><p>Kart numarası, son kullanma tarihi ve CVV bilgilerinizi bu web sitesine yazmayın. Ödeme aktif edildiğinde kart bilgileri yalnızca yetkili ödeme kuruluşunun kendi güvenli ödeme ekranında girilmelidir. NefisTech bu statik web sitesinde kart verisi saklamaz.</p><p class="fine-print">Ödeme hesabı ve ticari faaliyet doğrulanmadan ödeme almayın. Bu sayfadaki düğmeler, config.js dosyasına gerçek ve size ait bir ödeme bağlantısı eklenene kadar çalışmaz.</p></div>
+<a class="button secondary" style="margin-top:25px" href="index.html">← Ana sayfaya dön</a></main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>Nefis<span>Tech</span></span></a><small>© NefisTech</small></footer>
+<script src="config.js"></script><script>
+const t=document.querySelector(".menu-toggle"),n=document.querySelector(".nav");t.addEventListener("click",()=>{const o=n.classList.toggle("open");t.setAttribute("aria-expanded",String(o));});
+document.querySelectorAll("[data-payment]").forEach(btn=>btn.addEventListener("click",()=>{
+ const cfg=window.NEFISTECH_CONFIG||{}; const url=cfg.paymentLinks?.[btn.dataset.payment];
+ if(url && /^https:\/\//i.test(url)){window.location.href=url;}else{alert("Bu ödeme bağlantısı henüz tanımlanmadı. Önce doğrulanmış ödeme kuruluşu bağlantısını config.js dosyasına ekleyin.");}
+}));
+</script></body></html>
